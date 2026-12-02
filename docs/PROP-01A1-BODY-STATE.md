@@ -1,0 +1,25 @@
+# PROP-0.1A.1 — Body State & Observation Reference Foundation
+
+**Synthetic fixture library / non-normative / no live state.** Stacked on exact PROP #3 a166701bd5ef520600e5e805e6c66f7f6819b436. No legacy code port, physical evidence, package release, dependency adoption for operation or canonical schema.
+
+## Exact owner inputs
+
+- CAL #30 466a3e1fb24648a6d75d91435a0e439883af0ce0, actual [legacy angular PositionObservation](https://github.com/OpenRGD/rgd-calibration/blob/466a3e1fb24648a6d75d91435a0e439883af0ce0/contracts/position-observation.v0.1.schema.json), blob 36c8ced9a6c940d56212174803b7c01e2d8c959d. A boot-labelled, non-authoritative position claim; no native encoder, instance, frame or freshness authority. CAL #30 [passive boundary](https://github.com/OpenRGD/rgd-calibration/blob/466a3e1fb24648a6d75d91435a0e439883af0ce0/docs/CAL_SCHEMA_01E3B_PASSIVE_REFERENCES.md) remains acquisition HOLD.
+- RI #4 5372f758df79c93fc887f3858d878635447f4a4d, actual [consumer ObservationRef schema](https://github.com/OpenRGD/rgd-reality-ingress/blob/5372f758df79c93fc887f3858d878635447f4a4d/contracts/consumer-observation-ref.v0.1-candidate.schema.json), blob 3d92e074e71593bf6db0a735394c628ea131668d. CI uses actual generic envelope/ref producer with deterministic synthetic metadata. RI #19 synthetic IMU port is not a joint producer. No new RI reference, owner validator implementation or source resolver.
+- Core [RI #17](https://github.com/OpenRGD/openrgd/blob/1a0f3f0408df8b6f86ab2bf1dcfe5eccc9e826a7/docs/reconciliation/ri/CORE_RI_01.md): receipt is not source measurement time; source ID is not observed subject; payload digest is not reference/envelope commitment. EVOL #46 and CAL applicability, PERIPH, Chronograf and access gates remain unresolved. Console #24 has no accepted joint source in this scope.
+
+## Local interface (not a wire schema)
+
+FixtureReviewer receives exact owner schema bytes pinned by Git blob and validates supplied record bytes with Draft 2020-12. Its Python-only BodyScope, JointSlot and FixtureLink describe declared fixture association and coverage, not verified hardware binding. Only fixture-prefixed subject/revision labels; no untrusted network endpoint, clock, store, hardware or legacy import. Schema hashes prove content identity, not owner approval. Actual owner schemas are checked out in CI, not copied. The fixture prefix is a scope convention, not a way to determine provenance.
+
+Input is limited to 32 ordered slots, 64 links and 4096 bytes per supplied record. Exact immutable bytes, duplicate JSON members rejected, nonfinite values refused, local angular Decimal domain (38 coefficient digits, exponent and adjusted exponent bounded by 100), exact unsigned-64 ticks/sequence as strings in results, no unit conversion or encoder inference. Local bounds are fixture policy, not proposed changes to owner schemas. No URI/path dereference, no evidence payload retrieval, no real-time promise.
+
+All applicable current-state rows remain UNKNOWN with null current_position. Explicit fixture NOT_APPLICABLE is separate from absent or unknown applicability. Historical position claims retain exact value or null, reference kind, boot/tick and unresolved evidence IDs; they are not OBSERVED current state. RI metadata retains original ID, declared origin and payload/reference hash domains separately. It supplies no angular value or joint association. Even if both records coexist or share labels, cross_record_association is UNRESOLVED. ESTIMATED and PREDICTED are reserved for later independently reviewed methods; no synthetic confidence or values generated.
+
+Availability is a supplied claim, not an access verdict. Missing/withheld/redacted/erased/unknown stay distinct. Non-supplied links cannot carry bytes. Multiple attachments for one joint are ambiguous regardless of order or identical content; no parse or value disclosure from that group. Malformed declarations fail before record inspection. Reject physical-origin claims in this fixture profile; unknown origin remains unknown. No source/identity/time/history verification, readiness, safety envelope, actuation permission, or operation admission. No real data or fixtures copied from private SO-101 archives.
+
+## Conformance and remaining gates
+
+23 distinct unittest methods on Python 3.10 and 3.12, normal and optimized modes, actual pinned schemas and RI generic producer. CI verifies exact source commits and schema blobs. jsonschema direct test dependency pinned; full dependency/action lock, packaging, version publication and operational dependency adoption remain separate. No positive native joint admission, qualified time or actual owner access claimed from CI. No prior legacy full-suite rerun.
+
+Next: PROP-0.1A.2 — Owner-Admitted Joint Observation Compatibility, only if RI/PERIPH/adapter, CAL, EVOL and Chronograf provide reviewed source/subject/coordinate/time/access contracts. Independently, 0.1B may study fixture-only knowledge coverage without converting coverage to readiness. No duplicate acquisition/estimator/identity/clock engine to bypass those gates.

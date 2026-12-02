@@ -1,0 +1,49 @@
+name: PROP-0.1A.1 fixture conformance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenRGD/rgd-calibration
+          ref: 466a3e1fb24648a6d75d91435a0e439883af0ce0
+          path: _owners/cal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenRGD/rgd-reality-ingress
+          ref: 5372f758df79c93fc887f3858d878635447f4a4d
+          path: _owners/ri
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify source pins and install test validator
+        run: |
+          set -eu
+          test "$(git -C _owners/cal rev-parse HEAD)" = 466a3e1fb24648a6d75d91435a0e439883af0ce0
+          test "$(git -C _owners/ri rev-parse HEAD)" = 5372f758df79c93fc887f3858d878635447f4a4d
+          test "$(git -C _owners/cal hash-object contracts/position-observation.v0.1.schema.json)" = 36c8ced9a6c940d56212174803b7c01e2d8c959d
+          test "$(git -C _owners/ri hash-object contracts/consumer-observation-ref.v0.1-candidate.schema.json)" = 3d92e074e71593bf6db0a735394c628ea131668d
+          python -m pip install -r requirements-test.txt
+      - name: Run exact owner schema and producer fixture tests
+        env:
+          PYTHONPATH: src:_owners/ri/src
+          PROP_CAL_SCHEMA: _owners/cal/contracts/position-observation.v0.1.schema.json
+          PROP_RI_SCHEMA: _owners/ri/contracts/consumer-observation-ref.v0.1-candidate.schema.json
+        run: |
+          set -eu
+          python -m unittest discover -s tests -v
+          python -O -m unittest discover -s tests -v

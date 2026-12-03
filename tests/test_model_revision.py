@@ -271,7 +271,7 @@ class ModelRevisionTests(unittest.TestCase):
     def test_forged_reservation_ref_refused(self):
         lab=Lab()
         with self.assertRaises(ReviewError):
-            lab.build(reservation=replace(lab.reservation,reservation_ref="0"*64"))
+            lab.build(reservation=replace(lab.reservation,reservation_ref="0"*64))
 
     def test_manifest_order_and_replay_order_invariant(self):
         a,b=entry(make("validation.a")),entry(make("validation.b"))

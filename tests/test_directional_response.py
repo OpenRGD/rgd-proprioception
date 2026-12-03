@@ -26,6 +26,8 @@ class DirectionalResponseTests(unittest.TestCase):
             baseline_rad=baseline, minimum_abs_response_rad=threshold)
         self.assertEqual(result["mode"], "SYNTHETIC_ARITHMETIC_ONLY")
         self.assertEqual(result["number_encoding"], "EXACT_RATIONAL_STRING")
+        self.assertEqual(result["realized_input_semantics"],
+                         "SYNTHETIC_APPLIED_REFERENCE_INCREMENT_NOT_MEASURED_OUTPUT")
         self.assertEqual(result["physical_execution"], "HOLD")
         self.assertEqual(result["behavioral_knowledge"], "UNKNOWN")
         self.assertEqual(result["freshness"], "UNKNOWN")

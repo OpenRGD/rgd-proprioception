@@ -48,8 +48,13 @@ explicit baseline and fixed positive realized magnitude. Duplicate references
 reject; identical numeric values across distinct references do not establish
 independent trials. Context labels are not metrology or current applicability.
 
-For an included trial, x is the nonzero realized input in the common angular
-coordinate, q0 the before endpoint, q1 the after endpoint:
+For an included trial, x is the nonzero explicitly supplied applied-reference
+increment in the common angular coordinate (the input in this fixture, not a
+measured physical output, requested target, accepted plan, or dispatch receipt).
+q0 is the before endpoint and q1 the after endpoint. This distinction avoids
+using the same measured displacement as both numerator and denominator. Which
+owner record can substantiate an applied reference and its relation to output
+remains unresolved for actual hardware:
 
     delta = q1 - q0
     gain = delta / x

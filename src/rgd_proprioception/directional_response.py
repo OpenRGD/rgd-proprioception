@@ -16,6 +16,7 @@ from .body_state import JointSlot, ReviewError, _label, _scope
 from .response_evidence import OUTCOMES, RECOVERY_OUTCOMES, TrialContext, _context_fields
 
 REFERENCE_ASSUMPTION = "SYNTHETIC_COMMON_UNWRAPPED_RAD"
+INPUT_SEMANTICS = "SYNTHETIC_APPLIED_REFERENCE_INCREMENT_NOT_MEASURED_OUTPUT"
 MAX_TRIALS = 64
 NUMBER = re.compile(r"-?(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,12})?\Z")
 
@@ -196,6 +197,8 @@ def analyze_directional_fixture(reference_context: TrialContext, trials: tuple[S
     The caller must supply a common unwrapped coordinate assumption. The
     context labels and numeric realization are fixture premises only; no
     observed/accepted input or owner evidence can be substituted for them.
+    Realized input is the explicitly supplied applied-reference increment in
+    the fixture, independent of the measured output endpoint displacement.
     No implicit matching tolerance, inferred threshold, normalization floor
     or statistical independence claim.
     """
@@ -228,6 +231,7 @@ def analyze_directional_fixture(reference_context: TrialContext, trials: tuple[S
         "mode": "SYNTHETIC_ARITHMETIC_ONLY",
         "assessment_kind": "LOCAL_DIRECTIONAL_DESCRIPTION",
         "reference_assumption": reference_assumption,
+        "realized_input_semantics": INPUT_SEMANTICS,
         "number_encoding": "EXACT_RATIONAL_STRING",
         "count_semantics": "FIXTURE_ROWS_NOT_INDEPENDENT_EVIDENCE",
         "condition": {

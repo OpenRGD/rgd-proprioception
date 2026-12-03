@@ -21,9 +21,9 @@ VALUES = {
 }
 
 
-def case(mode,name=None,**changes):
-    applied,after = VALUES[mode]
-    return replace(PairTrial(PAIR,"fixture."+(name or mode),mode,applied,
+def case(initial_mode,name=None,**changes):
+    applied,after = VALUES[initial_mode]
+    return replace(PairTrial(PAIR,"fixture."+(name or initial_mode),initial_mode,applied,
                              ("0","0"),after,"COMPLETE"),**changes)
 
 

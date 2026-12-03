@@ -155,6 +155,7 @@ def _pair_review(observations):
         "reference_kind_relation": "UNKNOWN",
         "cal_record_digest_reused": None,
         "cal_evidence_id_overlap": None,
+        "both_cal_evidence_id_lists_nonempty": None,
         "ri_observation_id_reused": None,
         "ri_payload_digest_reused": None,
         "ri_reference_digest_reused": None,
@@ -177,11 +178,14 @@ def _pair_review(observations):
         return result
     result["cal_record_digest_reused"] = ca["record_sha256"] == cb["record_sha256"]
     result["cal_evidence_id_overlap"] = bool(set(ca["evidence_ids"]) & set(cb["evidence_ids"]))
+    result["both_cal_evidence_id_lists_nonempty"] = bool(ca["evidence_ids"] and cb["evidence_ids"])
     a_kind, b_kind = ca["reference_kind"], cb["reference_kind"]
     if "unknown" not in (a_kind, b_kind):
         result["reference_kind_relation"] = "SAME_LABEL" if a_kind == b_kind else "DIFFERENT_LABELS"
     a_tick, b_tick = (c["observed_at_monotonic_ns_decimal"] for c in (ca, cb))
-    if ca["boot_id"] != cb["boot_id"]:
+    if any(c["boot_id"].strip().lower() in ("", "unknown", "none", "null") for c in (ca, cb)):
+        result["declared_tick_relation"] = "UNKNOWN_BOOT_LABEL"
+    elif ca["boot_id"] != cb["boot_id"]:
         result["declared_tick_relation"] = "DIFFERENT_BOOT_LABELS"
     elif a_tick is None or b_tick is None:
         result["declared_tick_relation"] = "MISSING_TICK"
@@ -254,6 +258,19 @@ class ResponseEvidenceReviewer:
                         entry["observation_summary"] = _obs_summary(row)
             stages[role] = entry
         pair = _pair_review(observations)
+        # Compare only the raw-byte digest domains, not unrelated ID strings.
+        # Declared stage digests are unverified even when they match real bytes.
+        declared_digests = {x.declared_raw_sha256_hex for x in claims
+                            if type(x) is StageClaim and x.availability == "SUPPLIED"}
+        observation_digests = set()
+        for row in observations.values():
+            if row["historical_position_claim"] is not None:
+                observation_digests.add(row["historical_position_claim"]["record_sha256"])
+            if row["ri_reference_metadata"] is not None:
+                observation_digests.add(row["ri_reference_metadata"]["reference_record_sha256"])
+                observation_digests.add(row["ri_reference_metadata"]["payload_sha256_hex"])
+        cross_lane_reuse = (bool(declared_digests & observation_digests)
+                            if observations else None)
         outcome = stages["ACTION_OUTCOME"]["reported_outcome"]
         context_gaps = [name for name in (
             "controller_profile_sha256_hex", "conditions_ref", "method_ref", "calibration_ref"
@@ -274,14 +291,15 @@ class ResponseEvidenceReviewer:
             status = "HELD_NO_INSPECTION"
         elif ambiguous:
             status = "AMBIGUOUS_DECLARATIONS"
-        elif any(aliases.values()) or rejected_with_downstream or pair_alias:
+        elif any(aliases.values()) or rejected_with_downstream or pair_alias or cross_lane_reuse is True:
             status = "REVIEW_DECLARATION_CONFLICT_OR_REUSE"
         elif outcome is not None and outcome != "COMPLETE":
             status = "NONCOMPLETE_OUTCOME_CLAIM"
         elif (missing or context_gaps or outcome is None or
               pair["position_claim_pair"] != "TWO_VALUE_CLAIMS_NOT_QUALIFIED" or
               pair["declared_tick_relation"] != "INCREASING_TICKS_SAME_BOOT_LABEL" or
-              pair["reference_kind_relation"] != "SAME_LABEL"):
+              pair["reference_kind_relation"] != "SAME_LABEL" or
+              pair["both_cal_evidence_id_lists_nonempty"] is not True):
             status = "INCOMPLETE_OR_INCOMPARABLE_DECLARATIONS"
         else:
             status = "DECLARED_TRIAL_METADATA_COMPLETE_NOT_QUALIFIED"
@@ -300,6 +318,7 @@ class ResponseEvidenceReviewer:
             "hold_declared": held,
             "ambiguous_roles": [role for role, group in groups.items() if len(group) > 1],
             "stage_reuse_diagnostics": aliases,
+            "declared_stage_digest_matches_observation_digest": cross_lane_reuse,
             "rejected_with_downstream_declarations": rejected_with_downstream,
             "stages": stages,
             "observation_pair": pair,

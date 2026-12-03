@@ -229,6 +229,36 @@ class ResponseEvidenceTests(unittest.TestCase):
             self.assertEqual(r["observation_pair"]["reference_kind_relation"], expected)
             self.assertEqual(r["review_status"], "INCOMPLETE_OR_INCOMPARABLE_DECLARATIONS")
 
+    def test_empty_evidence_id_list_cannot_complete_shape(self):
+        raw = cal(evidence_ids=[])
+        r = self.report(*alter(full(), OBS_ROLES[1], observation(OBS_ROLES[1], cal_position_bytes=raw)))
+        self.assertIs(r["observation_pair"]["both_cal_evidence_id_lists_nonempty"], False)
+        self.assertEqual(r["review_status"], "INCOMPLETE_OR_INCOMPARABLE_DECLARATIONS")
+
+    def test_unknown_boot_labels_are_not_a_clock_relation(self):
+        before = observation(OBS_ROLES[0], cal_position_bytes=cal(
+            boot_id="unknown", evidence_ids=["fixture.before"], observed_at_monotonic_ns=1))
+        after = observation(OBS_ROLES[1], cal_position_bytes=cal(
+            boot_id="unknown", evidence_ids=["fixture.after"], observed_at_monotonic_ns=2))
+        r = self.report(*alter(alter(full(), OBS_ROLES[0], before), OBS_ROLES[1], after))
+        self.assertEqual(r["observation_pair"]["declared_tick_relation"], "UNKNOWN_BOOT_LABEL")
+        self.assertEqual(r["review_status"], "INCOMPLETE_OR_INCOMPARABLE_DECLARATIONS")
+
+    def test_stage_digest_reuse_of_actual_observation_bytes_flagged(self):
+        item = observation(OBS_ROLES[0])
+        digest = hashlib.sha256(item.link.cal_position_bytes).hexdigest()
+        r = self.report(*alter(full(), "REQUESTED_ACTION",
+                               stage("REQUESTED_ACTION", declared_raw_sha256_hex=digest)))
+        self.assertIs(r["declared_stage_digest_matches_observation_digest"], True)
+        self.assertEqual(r["review_status"], "REVIEW_DECLARATION_CONFLICT_OR_REUSE")
+
+    def test_ri_payload_digest_not_a_second_independent_stage(self):
+        ref = ri()
+        obs = observation(OBS_ROLES[0], ri_reference_bytes=encoded(ref))
+        r = self.report(obs, stage("REALIZED_ACTION", declared_raw_sha256_hex=ref["payload_sha256_hex"]))
+        self.assertIs(r["declared_stage_digest_matches_observation_digest"], True)
+        self.assertEqual(r["review_status"], "REVIEW_DECLARATION_CONFLICT_OR_REUSE")
+
     def test_real_owner_schema_rejection_propagates(self):
         with self.assertRaises(ReviewError):
             self.report(observation(OBS_ROLES[0], cal_position_bytes=cal(position_rad=True)))

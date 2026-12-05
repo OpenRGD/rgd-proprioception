@@ -1,6 +1,8 @@
 # Proprioception development roadmap
 
-Current snapshot: PROP-0.1D.5 integrated source review candidate.
+Current snapshot: PROP-0.1D.5.1 source-only acceptance recommendation.
+See [owner response reconciliation](PROP-01D5-1-SOURCE-ACCEPTANCE.md).
+Direct owner returns and explicit source-merge decision remain pending.
 Separate review, source merge, release and host acceptance decisions.
 See [consolidation audit](PROP-01D5-CONSOLIDATION.md) for frozen historical
 heads, CI, findings and detailed physical pilot gates.
@@ -14,7 +16,7 @@ heads, CI, findings and detailed physical pilot gates.
 | PROP-0.1D.1/D.2/D.3 | Expected/observed, applicability, replay, residual review | Synthetic PASS; no physical predictive knowledge |
 | PROP-0.1D.4A–D | Documentary lifecycle, counterevidence, isolated challenger and reserved comparative evaluation | Synthetic PASS; recommendation only, no promotion |
 | PROP-0.1D.5 | Consolidation, dependency and owner boundary review | Source integration candidate, no automatic merge |
-| PROP-0.1D.5.1 | Owner response reconciliation and source acceptance review | NEXT; exact ACCEPT/CHANGE/HOLD returns and explicit source decision |
+| PROP-0.1D.5.1 | Owner response reconciliation and source acceptance review | GO source-only review; 0/7 new direct returns, indirect D03 design update; merge pending explicit decision |
 | PROP-0.1D.5.2 | Admitted supplied-evidence bridge and negative conformance | HOLD pending owner admission and method qualification |
 | PROP-0.2 | Multimodal proprioception | Proposed; reviewed frame/time/calibration binding and fusion uncertainty |
 | PROP-0.3 | Conditional predictive body models | Proposed; held-out evidence, domain shift, abstention and model versioning |

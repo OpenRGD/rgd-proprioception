@@ -3,7 +3,7 @@
 Evidence-grounded body awareness, empirical response modeling and multimodal
 proprioceptive intelligence for OpenRGD.
 
-**PROP-0.1D.5 — integrated source review candidate, synthetic laboratory
+**PROP-0.1D.5.1 — integrated source acceptance review, synthetic laboratory
 only.** The first descriptive/predictive review cycle through D.4D is
 implemented and tested on synthetic fixtures. Not a released module,
 adopted owner ABI, physical certification, runtime dependency or authority
@@ -27,6 +27,7 @@ multimodal fusion, physical uncertainty or trusted history.
 ## Review and development
 
 - [Current consolidation audit and exact PR/CI baseline](docs/PROP-01D5-CONSOLIDATION.md)
+- [Latest owner response reconciliation and source recommendation](docs/PROP-01D5-1-SOURCE-ACCEPTANCE.md)
 - [Owner review register and requested returns](docs/handoffs/PROP-01D5-OWNER-REVIEW.md)
 - [Development roadmap and physical gates](docs/ROADMAP.md)
 - [Original scientific scope and owner boundaries](docs/ARCHITECTURE.md)

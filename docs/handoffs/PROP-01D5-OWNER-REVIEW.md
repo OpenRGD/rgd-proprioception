@@ -2,7 +2,10 @@
 
 Source baseline [PROPRIO #16](https://github.com/OpenRGD/rgd-proprioception/pull/16)
 09324585680fa7a5e4dd5738f6e06e7805391f29. [Consolidation review](../PROP-01D5-CONSOLIDATION.md).
-Snapshot 2026-12-05 (Europe/Rome). Requests only; no assumed owner
+Historical request snapshot 2026-12-05 (Europe/Rome). See the
+[2026-12-06 owner return closure and current dispositions](../PROP-01D5-2A1-OWNER-CLOSURE.md)
+for O01/O02 scope-limited responses and the outstanding gates.
+Original requests below are preserved; no assumed owner
 acceptance, repin, new endpoint, transport, shared contract or authority.
 
 The current candidate is a synthetic-only evidence consumer and

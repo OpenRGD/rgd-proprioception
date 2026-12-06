@@ -3,7 +3,7 @@
 Evidence-grounded body awareness, empirical response modeling and multimodal
 proprioceptive intelligence for OpenRGD.
 
-**PROP-0.1D.5.2A — admitted evidence boundary review candidate, synthetic laboratory
+**PROP-0.1D.5.2A.1 — owner-reconciled negative evidence boundary, synthetic laboratory
 only.** The first descriptive/predictive review cycle through D.4D is
 implemented and tested on synthetic fixtures. Not a released module,
 adopted owner ABI, physical certification, runtime dependency or authority
@@ -29,6 +29,7 @@ multimodal fusion, physical uncertainty or trusted history.
 - [Current consolidation audit and exact PR/CI baseline](docs/PROP-01D5-CONSOLIDATION.md)
 - [Source merge and historical reconciliation](https://github.com/OpenRGD/rgd-proprioception/pull/17#issuecomment-7442557254)
 - [Evidence boundary and negative conformance](docs/PROP-01D5-2A-EVIDENCE-BOUNDARY.md)
+- [Owner return closure and source acceptance](docs/PROP-01D5-2A1-OWNER-CLOSURE.md)
 - [Prior owner response reconciliation and source recommendation](docs/PROP-01D5-1-SOURCE-ACCEPTANCE.md)
 - [Owner review register and requested returns](docs/handoffs/PROP-01D5-OWNER-REVIEW.md)
 - [Development roadmap and physical gates](docs/ROADMAP.md)
